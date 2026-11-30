@@ -100,4 +100,12 @@ class CinemaDatabase {
     return currentMax + 1;
 
   }
+
+  Future<void> close() async {
+    final Database? cachedDatabase = _database;
+    if (cachedDatabase != null) {
+      await cachedDatabase.close();
+      _database = null;
+    }
+  }
 }
