@@ -61,4 +61,10 @@ class CinemaDatabase {
       'date': '11/01/2026 13:02',
     });
   }
+
+  Future<int> insertOrder(OrderRecord order) async {
+    final Database db = await database;
+    final int id = await db.insert('orders', order.toMap());
+    return id;
+  }  
 }
