@@ -44,5 +44,16 @@ class CinemaDatabase {
         date TEXT NOT NULL
       )
     ''');
+
+    Future<void> _createDB(Database db, int version) async {
+      await createTables(db, version);
+
+      await db.insert('orders', <String, Object?>{
+        'booking_number': 1003,
+        'summary': '2 * tickets',
+        'total': 15.00,
+        'date': '18/04/2026 12:45'
+      });
+    }
   }
 }
