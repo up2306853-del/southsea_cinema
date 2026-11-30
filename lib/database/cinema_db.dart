@@ -54,6 +54,13 @@ class CinemaDatabase {
         'total': 15.00,
         'date': '18/04/2026 12:45'
       });
+
+      await db.insert('orders', <String, Object?>{
+        'booking_number': 1002,
+        'summary': '1 * ticket',
+        'total': 7.50,
+        'date': '02/03/2026 18:10'
+      });
     }
   }
 }
