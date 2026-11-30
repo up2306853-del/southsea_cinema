@@ -1,3 +1,5 @@
+import 'dart:nativewrappers/_internal/vm/bin/vmservice_io.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:path/path.dart';
 import 'package:southsea_cinema/models/booking.dart';
@@ -35,5 +37,28 @@ class CinemaDatabase {
     return db;
   }
 
-  
+  Future<void> _createDB(Database db, int version) async {
+    await createTables(db, version);
+
+    await db.insert('orders', <String, Object?>{
+      'booking_number': 1003,
+      'summary': '2 * tickets',
+      'total': 15.00,
+      'date': '18/04/2026 12:45',
+    });
+
+    await db.insert('orders', <String, Object?>{
+      'booking_number': 1002,
+      'summary': '1 * ticket',
+      'total': 7.50,
+      'date': '02/03/2026 18:10',
+    });
+
+    await db.insert('orders', <String, Object?>{
+      'booking_number': 1001,
+      'summary': '3 * tickets',
+      'total': 22.50,
+      'date': '11/01/2026 13:02',
+    });
+  }
 }
