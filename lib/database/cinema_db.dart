@@ -62,9 +62,23 @@ class CinemaDatabase {
     });
   }
 
-  Future<int> insertOrder(OrderRecord order) async {
+  Future<int> insertOrder(Booking order) async {
     final Database db = await database;
     final int id = await db.insert('orders', order.toMap());
     return id;
   }  
+
+  Future<List<Booking>> getAllOrders() async {
+    final Database db = await database;
+    final List<Map<String, Object?>> records = await db.query(
+      'orders',
+      orderBy: 'order_number DESC',
+    );
+
+    final List<Booking> orders = [];
+    for (final Map<String, Object?> row in records) {
+      orders.add(Booking.fromMap(row));
+    }
+    return orders;
+  }
 }
