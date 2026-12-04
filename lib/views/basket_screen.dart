@@ -23,6 +23,14 @@ class BasketScreen extends StatefulWidget{
 class _BasketScreenState extends State<BasketScreen> {
   String _confirmationMessage = '';
 
+  String _buildSummary(List<CartItem> items) {
+    final List<String> parts = [];
+    for (final CartItem item in items) {
+      parts.add('${item.quantity} x ${item.movie.title}');
+    }
+    return parts.join(', ');
+  }
+
   Widget _buildEmptyState() {
 
     return const Center(
