@@ -59,7 +59,18 @@ class _OrdersScreenState extends State<OrdersScreen> {
             padding: const EdgeInsetsGeometry.all(16.0),
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [],
+                children: [
+                    Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                            Text(
+                                'Booking #${book.bookingNumber}',
+                                style: const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            Text('£${book.total.toStringAsFixed(2)}'),
+                        ],                            
+                    ),
+                ],
             )),
     );
   }
