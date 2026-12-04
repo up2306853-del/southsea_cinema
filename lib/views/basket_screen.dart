@@ -143,7 +143,7 @@ class _BasketScreenState extends State<BasketScreen> {
           onPressed: () {
             setState(() {
               cart.clear();
-              _confirmationMessage = 'Thanks, your order is on its way';
+              _confirmationMessage = 'Thanks, your ticket is booked';
             });
           },
         ),
