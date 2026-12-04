@@ -11,3 +11,14 @@ class OrdersScreen extends StatefulWidget {
     return _OrdersScreenState();
   }
 }
+
+class _OrdersScreenState extends State<OrdersScreen> {
+    List<Booking> _book = [];
+    bool _loading = true;
+    String _errorMessage = '';
+
+    @override
+  Widget build(BuildContext context) {
+    return const Placeholder();
+  }
+}
