@@ -7,6 +7,7 @@ import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/widgets/basket_button.dart';
 import 'package:southsea_cinema/models/cart_item.dart';
 import 'package:southsea_cinema/repositories/cart_repositopry.dart';
+import 'package:southsea_cinema/widgets/orders_button.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class MovieListing extends StatefulWidget {
@@ -72,7 +73,7 @@ class _MovieListingState extends State<MovieListing> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(appTitle, style: cinemaHeaderStyle,),
-        actions: const [BasketButton()],
+        actions: const [OrdersButton(),BasketButton()],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
