@@ -141,10 +141,7 @@ class _BasketScreenState extends State<BasketScreen> {
         child: PrimaryButton(
           label: 'Checkout',
           onPressed: () {
-            setState(() {
-              cart.clear();
-              _confirmationMessage = 'Thanks, your ticket is booked';
-            });
+            _checkout(cart, items);
           },
         ),
       ),
