@@ -168,6 +168,34 @@ class _BasketScreenState extends State<BasketScreen> {
     final String summary = _buildSummary(items);
     final double total = cart.getTotalDue();
     final String date = _formatDate(DateTime.now());
+
+    try {
+      final CinemaDatabase database = CinemaDatabase.instance;
+      final int bookingNumber = await database.getNextOrderNumber();
+      final Booking booking = Booking(
+        bookingNumber: bookingNumber, 
+        summary: summary, 
+        total: total, 
+        date: date,
+      );
+      
+      await database.insertOrder(booking);
+      cart.clear();
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _confirmationMessage = 'Ticket $bookingNumber saved';
+      });
+      Navigator.pushNamed(context, '/orders');
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _confirmationMessage = 'Could not book your ticket: $error';
+      });
+    }
   }
 
   @override
