@@ -20,7 +20,22 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final Widget body;
+    if(_loading) {
+        body = const Center(child: CircularProgressIndicator());
+    } else if (_errorMessage.isNotEmpty) {
+        body = Center(child: Text(_errorMessage));
+    } else if (_booking.isEmpty) {
+        body = const Center(
+            child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 32.0),
+                child: Text(
+                    'No bookings yet',
+                    style: TextStyle(fontSize: 16, color: Colors.grey),
+                )),
+        );
+    }
+    return body;
   }
 
   @override
