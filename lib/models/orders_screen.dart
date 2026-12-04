@@ -17,8 +17,16 @@ class _OrdersScreenState extends State<OrdersScreen> {
     bool _loading = true;
     String _errorMessage = '';
 
-    @override
+  @override
   Widget build(BuildContext context) {
     return const Placeholder();
   }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadOrders();
+  }
+
+
 }
