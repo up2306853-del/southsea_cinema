@@ -6,7 +6,7 @@ class OrdersButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      icon: const Icon(Icons.shopping_basket),
+      icon: const Icon(Icons.receipt_long),
       onPressed: () {
         ModalRoute<dynamic>? modalRoute = ModalRoute.of(context);
         String currentRoute = '';
@@ -19,8 +19,8 @@ class OrdersButton extends StatelessWidget {
           }
         }
 
-        if (currentRoute != '/basket') {
-          Navigator.pushNamed(context, '/basket');
+        if (currentRoute != '/orders') {
+          Navigator.pushNamed(context, '/orders');
         }
       },
     );
