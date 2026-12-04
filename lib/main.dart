@@ -6,7 +6,7 @@ import 'package:southsea_cinema/views/home_view.dart';
 // import 'package:southsea_cinema/views/menu_screen.dart';
 import 'package:southsea_cinema/views/basket_screen.dart';
 import 'package:flutter/foundation.dart';
-import 'package:southsea_cinema/models/orders_screen.dart';
+
 
 bool isSupportedPlatform() {
   if(kIsWeb) {
