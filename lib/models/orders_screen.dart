@@ -52,7 +52,17 @@ class _OrdersScreenState extends State<OrdersScreen> {
     }
   }
 
-  Widget _buildOrderCard(Booking book)
+  Widget _buildOrderCard(Booking book){
+    return Card(
+        margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        child: Padding(
+            padding: const EdgeInsetsGeometry.all(16.0),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [],
+            )),
+    );
+  }
 
 
 }
