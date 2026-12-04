@@ -34,6 +34,12 @@ class _OrdersScreenState extends State<OrdersScreen> {
                     style: TextStyle(fontSize: 16, color: Colors.grey),
                 )),
         );
+    } else {
+        body = ListView.builder(
+            itemCount: _booking.length,
+            itemBuilder: (BuildContext context,int index) {
+              return _buildOrderCard(_booking[index]);
+            });
     }
     return body;
   }
