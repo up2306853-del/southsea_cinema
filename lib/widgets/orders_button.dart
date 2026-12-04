@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class BasketButton extends StatelessWidget {
-  const BasketButton({super.key});
+class OrdersButton extends StatelessWidget {
+  const OrdersButton({super.key});
 
   @override
   Widget build(BuildContext context) {
