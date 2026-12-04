@@ -70,6 +70,13 @@ class _OrdersScreenState extends State<OrdersScreen> {
                             Text('£${book.total.toStringAsFixed(2)}'),
                         ],                            
                     ),
+                    const SizedBox(height: 4),
+                    Text(book.summary),
+                    const SizedBox(height: 4),
+                    Text(
+                        book.date,
+                        style: const TextStyle(fontSize: 12, color: Colors.black54),
+                    )
                 ],
             )),
     );
