@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/database/cinema_db.dart';
 import 'package:southsea_cinema/models/booking.dart';
 import 'package:southsea_cinema/widgets/basket_button.dart';
 
@@ -30,8 +31,23 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
   Future<void> _loadOrders() async {
     try {
-
-    } catch (e) {
+        final List<Booking> book = 
+            await CinemaDatabase.instance.getAllOrders();
+        if (!mounted) {
+            return;
+        }
+        setState(() {
+          _book = book;
+          _loading = false;
+        });
+    } catch (error) {
+        if (!mounted) {
+            return;
+        }
+        setState(() {
+          _errorMessage = 'Could not load booking: $error';
+          _loading = false;
+        });
         
     }
   }
