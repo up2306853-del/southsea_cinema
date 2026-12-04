@@ -164,6 +164,12 @@ class _BasketScreenState extends State<BasketScreen> {
     );
   }
 
+  Future<void> _checkout(CartRepositopry cart, List<CartItem> items) async {
+    final String summary = _buildSummary(items);
+    final double total = cart.getTotalDue();
+    final String date = _formatDate(DateTime.now());
+  }
+
   @override
   Widget build(BuildContext context) {
     final CartRepositopry cart = CartRepositopry.instance;
