@@ -14,7 +14,7 @@ class OrdersScreen extends StatefulWidget {
 }
 
 class _OrdersScreenState extends State<OrdersScreen> {
-    List<Booking> _book = [];
+    List<Booking> _booking = [];
     bool _loading = true;
     String _errorMessage = '';
 
@@ -31,13 +31,13 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
   Future<void> _loadOrders() async {
     try {
-        final List<Booking> book = 
+        final List<Booking> booking = 
             await CinemaDatabase.instance.getAllOrders();
         if (!mounted) {
             return;
         }
         setState(() {
-          _book = book;
+          _booking = booking;
           _loading = false;
         });
     } catch (error) {
@@ -51,6 +51,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
         
     }
   }
+
+  Widget _buildOrderCard(Booking book)
 
 
 }
