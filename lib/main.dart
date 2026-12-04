@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/models/orders_screen.dart';
 import 'package:southsea_cinema/views/home_view.dart';
 // import 'package:southsea_cinema/views/movie_listing.';
 // import 'package:southsea_cinema/views/menu_screen.dart';
 import 'package:southsea_cinema/views/basket_screen.dart';
 import 'package:flutter/foundation.dart';
+import 'package:southsea_cinema/models/orders_screen.dart';
 
 bool isSupportedPlatform() {
   if(kIsWeb) {
@@ -90,6 +92,9 @@ class SouthseaCinemaApp extends StatelessWidget {
         '/basket':(BuildContext context) {
           return const BasketScreen();
         },
+        '/orders':(BuildContext context) {
+          return const OrdersScreen();
+        }
         // '/listing': (context) => const MovieListing(),
       },
     );
